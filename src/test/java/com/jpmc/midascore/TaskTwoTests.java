@@ -23,19 +23,19 @@ class TaskTwoTests {
     @Test
     void task_two_verifier() throws InterruptedException {
         String[] transactionLines = fileLoader.loadStrings("/test_data/poiuytrewq.uiop");
+        // Send only the first 5 transactions
+        int count = 0;
         for (String transactionLine : transactionLines) {
+            if (count >= 5) {
+                break;
+            }
             kafkaProducer.send(transactionLine);
+            count++;
         }
         Thread.sleep(2000);
         logger.info("----------------------------------------------------------");
-        logger.info("----------------------------------------------------------");
-        logger.info("----------------------------------------------------------");
-        logger.info("use your debugger to watch for incoming transactions");
-        logger.info("kill this test once you find the answer");
-        while (true) {
-            Thread.sleep(20000);
-            logger.info("...");
-        }
+        logger.info("Sent {} transactions", count);
+        logger.info("Test completed after processing 5 transactions");
     }
 
 }
